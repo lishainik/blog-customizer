@@ -5,6 +5,7 @@ type UseOutsideClickClose = {
 	onChange: (newValue: boolean) => void;
 	onClose?: () => void;
 	rootRef: React.RefObject<HTMLDivElement>;
+	event?: 'click' | 'mousedown';
 };
 
 export const useOutsideClickClose = ({
@@ -21,7 +22,7 @@ export const useOutsideClickClose = ({
 				onChange?.(false);
 			}
 		};
-
+		if (!isOpen) return;
 		window.addEventListener('mousedown', handleClick);
 
 		return () => {
